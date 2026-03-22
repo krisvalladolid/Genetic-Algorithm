@@ -1,0 +1,23 @@
+import random
+
+def fitness(x):
+    return x**2
+
+population = [random.randint(0, 10) for _ in range(6)]
+
+for generation in range(5):
+    population = sorted(population, key=fitness, reverse=True)
+    next_gen = population[:2]
+
+    while len(next_gen) < 6:
+        parent1, parent2 = random.sample(population[:4], 2)
+        child = (parent1 + parent2) // 2
+        if random.random() < 0.1:
+            child += random.randint(-1, 1)
+        next_gen.append(child)
+
+    population = next_gen
+
+best = max(population, key=fitness)
+print("Best solution:", best)
+print("Fitness value:", fitness(best))
